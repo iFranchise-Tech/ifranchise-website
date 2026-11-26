@@ -13,6 +13,7 @@ test('the November publication schedule uses the supplied authors and dates',()=
   ['how-much-does-a-premium-clothing-franchise-cost-in-india','Sneha Mahajan','2026-11-17'],
   ['how-the-franchise-business-model-works','Sneha Mahajan','2026-11-19'],
   ['how-to-franchise-your-clothing-brand-in-india','Sneha Mahajan','2026-11-23'],
+  ['franchise-agreement-in-india','Sneha Mahajan','2026-11-25'],
  ]);
  assert.equal(visibleAt('2026-11-16T18:29:59.999Z').length,2);
  assert.equal(visibleAt('2026-11-16T18:30:00.000Z').length,3);
@@ -22,6 +23,7 @@ test('scheduled blogs become available exactly at midnight IST, without changing
  for(const [date,slug,total] of [
   ['2026-11-19','how-the-franchise-business-model-works',4],
   ['2026-11-23','how-to-franchise-your-clothing-brand-in-india',5],
+  ['2026-11-25','franchise-agreement-in-india',6],
  ]){
   const release=Date.parse(`${date}T00:00:00+05:30`);
   const blog=blogs.find(item=>item.slug===slug);
