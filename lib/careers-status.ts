@@ -1,2 +1,2 @@
-// Temporarily pause public recruitment while keeping role content for future openings.
-export const careersOpen = false;
+// Individual role visibility is controlled by each job's active status.
+export const careersOpen = true;

@@ -141,6 +141,8 @@ html[data-theme=light] .p-expansion-next{color:#32159b;background:#ffffffeb;padd
 .p-site .job-sidebar{border:1px solid var(--p-line);border-radius:12px;box-shadow:none;background:var(--p-surface)}
 .p-site .job-sidebar .button,.p-site .job-apply .button{border-radius:7px}
 .p-site .job-body h2{color:var(--p-ink);font-size:27px;line-height:1.35}
+.p-site .job-responsibility-group{margin-top:24px}
+.p-site .job-responsibility-group h3{font-size:20px;line-height:1.4;margin:0 0 10px}
 .p-site .job-body p,.p-site .job-body li{color:var(--p-copy);font-size:16px;line-height:1.85}
 
 @media(max-width:1150px){

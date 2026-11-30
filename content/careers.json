@@ -1,6 +1,178 @@
 {
   "jobs": [
     {
+      "id": "accountant",
+      "active": true,
+      "title": "Accountant",
+      "dept": "Finance & Accounts",
+      "type": "Full-time",
+      "mode": "Work from Office",
+      "location": "Bengaluru, Karnataka",
+      "experience": "2\u20135 years",
+      "salary": "Competitive salary",
+      "tagline": "Manage day-to-day accounting, statutory compliance, payroll taxation, and financial reporting at iFranchise.",
+      "aboutRole": "We are looking for a detail-oriented and reliable Accountant to join our Finance team at iFranchise. The ideal candidate should have strong expertise in accounting, statutory compliance, payroll taxation, and financial reporting. This role requires someone who can independently manage day-to-day accounting operations, ensure timely statutory filings, and maintain accurate financial records while adhering to all regulatory requirements.",
+      "responsibilities": [
+        "Maintain Books of Accounts in Tally Prime/ERP.",
+        "Record, verify, and reconcile daily financial transactions.",
+        "Prepare and maintain journals, ledgers, vouchers, and bank reconciliations.",
+        "Ensure accurate bookkeeping and financial record management.",
+        "Assist in monthly closing activities and preparation of financial reports.",
+        "Prepare and file monthly GST returns (GSTR-1 & GSTR-3B).",
+        "File Annual GST Return (GSTR-9).",
+        "Handle Professional Tax (PT) registrations, payments, and return filings.",
+        "Manage Provident Fund (PF) monthly challans and annual filings.",
+        "Manage Employees' State Insurance (ESI) monthly challans and annual filings.",
+        "Ensure timely payment and compliance of all statutory obligations.",
+        "Calculate and deposit TDS as per statutory requirements.",
+        "Prepare and file quarterly TDS returns.",
+        "Perform employee income tax calculations.",
+        "Generate and issue Form 16.",
+        "Support payroll processing and ensure accurate statutory deductions.",
+        "Coordinate with Chartered Accountants, auditors, and government authorities.",
+        "Assist during statutory and internal audits.",
+        "Maintain proper financial documentation and compliance records.",
+        "Prepare MIS reports and support management with financial data whenever required.",
+        "Ensure all accounting activities comply with applicable financial regulations."
+      ],
+      "responsibilityGroups": [
+        {
+          "heading": "Accounting & Bookkeeping",
+          "items": [
+            "Maintain Books of Accounts in Tally Prime/ERP.",
+            "Record, verify, and reconcile daily financial transactions.",
+            "Prepare and maintain journals, ledgers, vouchers, and bank reconciliations.",
+            "Ensure accurate bookkeeping and financial record management.",
+            "Assist in monthly closing activities and preparation of financial reports."
+          ]
+        },
+        {
+          "heading": "Statutory Compliance",
+          "items": [
+            "Prepare and file monthly GST returns (GSTR-1 & GSTR-3B).",
+            "File Annual GST Return (GSTR-9).",
+            "Handle Professional Tax (PT) registrations, payments, and return filings.",
+            "Manage Provident Fund (PF) monthly challans and annual filings.",
+            "Manage Employees' State Insurance (ESI) monthly challans and annual filings.",
+            "Ensure timely payment and compliance of all statutory obligations."
+          ]
+        },
+        {
+          "heading": "Payroll & Taxation",
+          "items": [
+            "Calculate and deposit TDS as per statutory requirements.",
+            "Prepare and file quarterly TDS returns.",
+            "Perform employee income tax calculations.",
+            "Generate and issue Form 16.",
+            "Support payroll processing and ensure accurate statutory deductions."
+          ]
+        },
+        {
+          "heading": "Financial Compliance & Reporting",
+          "items": [
+            "Coordinate with Chartered Accountants, auditors, and government authorities.",
+            "Assist during statutory and internal audits.",
+            "Maintain proper financial documentation and compliance records.",
+            "Prepare MIS reports and support management with financial data whenever required.",
+            "Ensure all accounting activities comply with applicable financial regulations."
+          ]
+        }
+      ],
+      "keySkills": [
+        "Strong knowledge of Tally Prime/ERP.",
+        "Sound understanding of GST, TDS, Professional Tax, PF, and ESI compliances.",
+        "Knowledge of payroll processing, employee taxation, and Form 16 generation.",
+        "Proficiency in Microsoft Excel and MS Office.",
+        "Strong understanding of accounting principles and financial reporting.",
+        "Excellent numerical, analytical, and reconciliation skills.",
+        "Strong attention to detail and accuracy.",
+        "Good communication and time management skills."
+      ],
+      "requirements": [
+        "Bachelor's Degree in Commerce (B.Com), Accounting, Finance, or a related field.",
+        "2\u20135 years of relevant experience in accounting and statutory compliance.",
+        "Experience working with payroll and taxation.",
+        "Prior experience in a corporate finance or CA firm environment will be an added advantage."
+      ],
+      "qualities": [
+        "Strong analytical and problem-solving abilities.",
+        "High level of integrity and confidentiality while handling financial information.",
+        "Ability to work independently as well as collaboratively across departments.",
+        "Excellent organizational and multitasking skills.",
+        "Ability to manage multiple deadlines and statutory compliances efficiently.",
+        "Proactive approach with a willingness to learn and adapt.",
+        "Commitment to accuracy and continuous process improvement."
+      ],
+      "benefits": [
+        "Competitive salary.",
+        "Opportunity to work with a fast-growing organization.",
+        "Exposure to end-to-end accounting and statutory compliance.",
+        "Learning and career growth opportunities.",
+        "Collaborative and professional work environment.",
+        "Performance-based incentives and recognition."
+      ],
+      "whyJoin": "Join a fast-growing organization with exposure to end-to-end accounting and statutory compliance, learning and career growth opportunities, and a collaborative, professional work environment.",
+      "applyEmail": "hr@ifranchise.in",
+      "applySubject": "Application \u2013 Accountant",
+      "applyNote": "If you\u2019re ambitious, target-driven, and ready to fast-track your career, we\u2019d love to hear from you! Click \u201cApply\u201d on LinkedIn to submit your application or send your resume directly to hr@ifranchise.in with the subject line: Application \u2013 Accountant.",
+      "workingDays": "Monday \u2013 Saturday",
+      "workingHours": "10:00 AM \u2013 7:00 PM",
+      "showApplyEmail": false
+    },
+    {
+      "id": "business-development-associate",
+      "active": true,
+      "title": "Business Development Associate",
+      "dept": "Business Development",
+      "type": "Full-time",
+      "mode": "Remote",
+      "location": "Bengaluru, Karnataka",
+      "experience": "1\u20132 years",
+      "workingDays": "Monday \u2013 Saturday",
+      "workingHours": "10:00 AM \u2013 7:00 PM",
+      "tagline": "Engage potential franchise partners, own the sales cycle, and build long-term relationships with brands and investors.",
+      "aboutCompany": [
+        "iFranchise is a leading franchise consulting firm helping brands expand their footprint and guiding investors to find the right business opportunities. We specialize in franchise development, marketing, and acquisition, making franchising accessible, profitable, and growth-focused.",
+        "As part of our rapid expansion, we are looking for ambitious and driven sales rockstars to join us as Business Development Associates. This role offers immense learning opportunities, client-facing exposure, and a clear growth path into leadership."
+      ],
+      "aboutRole": "The Business Development Associate (BDA) will be responsible for identifying, engaging, and converting potential franchise partners while building long-term business relationships. You will handle the entire sales cycle \u2014 from initial lead interaction to deal closure \u2014 and work closely with brand partners and investors. This role is ideal for candidates looking to build a strong career in sales, consulting, and business development, with fast-track promotions available for high performers.",
+      "responsibilities": [
+        "Lead Management: Engage with leads shared by brands and qualify potential franchise partners.",
+        "Client Engagement: Conduct meetings, presentations, and discussions to understand client requirements and investment potential.",
+        "Sales Cycle Ownership: Manage the complete sales cycle \u2014 from the first call to closure \u2014 ensuring smooth and professional execution.",
+        "Relationship Building: Develop and maintain strong, long-term client and partner relationships.",
+        "Target Achievement: Work closely with the management team to meet and exceed monthly and quarterly sales targets.",
+        "Market Insights: Share business intelligence, competitor analysis, and feedback to support strategy formulation and business growth initiatives."
+      ],
+      "keySkills": [
+        "Strong communication, negotiation, and interpersonal skills.",
+        "Analytical mindset with a problem-solving approach.",
+        "Ability to work under pressure and meet targets."
+      ],
+      "requirements": [
+        "Education: Graduate (any specialization).",
+        "Experience: 1\u20132 years of experience in sales, business development, or consulting.",
+        "Personal Traits: Ambitious, target-driven, self-motivated, and eager to grow in a fast-paced environment.",
+        "Other Requirements: Must be willing to work Monday to Saturday, 10:00 AM \u2013 7:00 PM."
+      ],
+      "growthPath": [
+        "Opportunity to move into Team Leader or Business Development Manager roles within 6\u201312 months based on performance.",
+        "Exposure to cross-industry projects and consulting assignments.",
+        "Direct mentorship from senior leadership."
+      ],
+      "benefits": [
+        "Be part of a fast-growing franchise consulting firm shaping the future of franchising in India.",
+        "Accelerated career growth with structured promotions.",
+        "Hands-on exposure to multiple industries and business models.",
+        "A dynamic, youthful, and entrepreneurial work environment.",
+        "Opportunity to contribute directly to the company\u2019s growth and client success."
+      ],
+      "whyJoin": "Be part of a fast-growing franchise consulting firm with accelerated career growth, exposure to multiple industries and business models, and opportunities to contribute directly to company growth and client success.",
+      "applyEmail": "hr@ifranchise.in",
+      "applySubject": "Application \u2013 Business Development Associate",
+      "applyNote": "If you\u2019re ambitious, target-driven, and ready to fast-track your career, we\u2019d love to hear from you! Click \u201cApply\u201d on LinkedIn to submit your application or send your resume directly to hr@ifranchise.in with the subject line: Application \u2013 Business Development Associate."
+    },
+    {
       "id": "ui-ux-designer",
       "active": false,
       "title": "UI/UX Designer",
@@ -67,7 +239,7 @@
     },
     {
       "id": "business-development-trainee",
-      "active": true,
+      "active": false,
       "title": "Business Development Trainee",
       "dept": "Sales",
       "type": "Internship",
@@ -120,7 +292,7 @@
     },
     {
       "id": "asst-business-development-manager-franchise-expansion",
-      "active": true,
+      "active": false,
       "title": "Asst. Business Development Manager (Franchise Expansion)",
       "dept": "Sales",
       "type": "Full Time",

@@ -62,7 +62,7 @@ async function input(extra={}){
  return {payload,req};
 }
 async function submit(extra={}){const {req,payload}=await input(extra);return acceptSubmission(req,payload);}
-const jobFields={kind:'job',jobSlug:'business-development-trainee',experienceType:'fresher',qualification:'Bachelor’s degree',educationStatus:'Completed',course:'Commerce',institution:'QA College',resumeLink:'https://drive.google.com/file/d/applicant-resume/view?usp=sharing'};
+const jobFields={kind:'job',jobSlug:'accountant',experienceType:'fresher',qualification:'Bachelor’s degree',educationStatus:'Completed',course:'Commerce',institution:'QA College',resumeLink:'https://drive.google.com/file/d/applicant-resume/view?usp=sharing'};
 async function submitApplication(job,file=PDF){
  const form=new FormData();form.set('payload',JSON.stringify(job.payload));form.set('resume',new Blob([file],{type:'application/pdf'}),'QA résumé.pdf');
  const headers=new Headers(job.req.headers);headers.delete('content-type');
@@ -154,6 +154,31 @@ test('Sheets-only lead delivery and existing receiver contract',async t=>{
   // The remaining application cases model recruitment reopening. Keep the
   // production setting untouched and exercise validation and delivery fully.
   setCareersOpen(true);
+  await t.test('both current openings accept experienced applicants and preserve role, education and resume details',async()=>{
+   for(const [jobSlug,jobTitle] of [['accountant','Accountant'],['business-development-associate','Business Development Associate']]){
+    const job=await input({...jobFields,jobSlug,sourcePage:'/careers/'+jobSlug,experienceType:'experienced',experienceYears:'2',experienceMonths:'6',employmentStatus:'Currently employed',noticePeriod:'30 days'});
+    const beforeRows=rows.size,beforeEmails=emails.length;
+    const response=await application(new Request(job.req.url.replace('enquiries','applications'),{method:'POST',headers:job.req.headers,body:JSON.stringify(job.payload)}));
+    const receipt=await response.json();
+    assert.equal(response.status,200,JSON.stringify(receipt));assert.equal(receipt.received,true);
+    const saved=rows.get(receipt.reference);assert.equal(saved.tab,'Job Applications');assert.equal(saved.row.length,21);
+    assert.equal(saved.row[7],jobTitle);assert.equal(saved.row[8],'2 years 6 months');assert.equal(saved.row[9],'30 days');
+    assert.match(saved.row[11],/QA College/);assert.equal(saved.row[12],jobFields.resumeLink);assert.equal(saved.row[13],'http://127.0.0.1:3019/careers/'+jobSlug);
+    const mail=JSON.parse(emails[beforeEmails].body);assert(mail.text.includes(jobTitle));assert(mail.text.includes(jobFields.resumeLink));
+    const again=await application(new Request(job.req.url.replace('enquiries','applications'),{method:'POST',headers:job.req.headers,body:JSON.stringify(job.payload)}));
+    assert.equal(again.status,200);assert.equal((await again.json()).reference,receipt.reference);
+    assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails+1);noCopies();
+   }
+  });
+  await t.test('inactive and unknown roles reject applications before delivery',async()=>{
+   const beforeRows=rows.size,beforeEmails=emails.length,beforeRequests=requests.length;
+   for(const jobSlug of ['business-development-trainee','asst-business-development-manager-franchise-expansion','not-a-real-role']){
+    const job=await input({...jobFields,jobSlug});
+    const response=await application(new Request(job.req.url.replace('enquiries','applications'),{method:'POST',headers:job.req.headers,body:JSON.stringify(job.payload)}));
+    assert.equal(response.status,422);assert.match((await response.json()).error,/no longer accepting applications/);
+   }
+   assert.equal(rows.size,beforeRows);assert.equal(emails.length,beforeEmails);assert.equal(requests.length,beforeRequests);noCopies();
+  });
   await t.test('unsupported privacy and incomplete PDFs fail clearly without D1/R2 fallback',async()=>{
    const before=requests.length;
    const privacy=await input({kind:'privacy',requestType:'Access my information'}),pr=await enquiry(privacy.req);
