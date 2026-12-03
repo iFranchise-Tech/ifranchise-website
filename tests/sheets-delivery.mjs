@@ -19,14 +19,15 @@ for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())da
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
 const receiver=createReceiver({privateKey,publicKey});
 let mode='ok',emailMode='ok',uploads=0;
-const rows=new Map(),requests=[],emails=[],logs=[];
+const rows=new Map(),requests=[],envelopes=[],emails=[],logs=[];
 const server=createServer(async(req,res)=>{
  const chunks=[];for await(const chunk of req)chunks.push(chunk);
  const envelope=JSON.parse(Buffer.concat(chunks).toString()),signed=JSON.parse(envelope.body),body=signed.application||signed;
  assert(verify('RSA-SHA256',Buffer.from(envelope.body),publicKey,Buffer.from(envelope.signature,'base64url')));
  assert(Math.abs(Date.now()-signed.timestamp)<300000);
- requests.push(body);
+ requests.push(body);envelopes.push(envelope);
  const reply=data=>{res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(data));};
+ if(mode==='temporary-once'){mode='ok';res.writeHead(503);res.end('temporary');return;}
  if(mode==='fail'){res.writeHead(503);res.end('unavailable');return;}
  if(mode==='html'){res.writeHead(200,{'content-type':'text/html'});res.end('<!DOCTYPE html>');return;}
  if(mode==='json'){res.writeHead(200,{'content-type':'application/json'});res.end('{');return;}
@@ -56,7 +57,7 @@ const base={kind:'general',name:'QA Visitor',phone:'+14155552671',phoneCountry:'
 async function input(extra={}){
  const token=crypto.randomUUID(),ip='198.51.100.'+sequence++;
  const hash=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip+new Date().toISOString().slice(0,10)))).toString('hex');
- await DB.prepare('INSERT INTO intake_sessions (id,ip_hash,created_at,expires_at) VALUES (?,?,?,?)').bind(token,hash,Date.now()-10000,Date.now()+7200000).run();
+ await DB.prepare('INSERT INTO intake_sessions (id,ip_hash,created_at,expires_at,delivery_version) VALUES (?,?,?,?,1)').bind(token,hash,Date.now()-10000,Date.now()+7200000).run();
  const payload={...base,id:crypto.randomUUID(),token,...extra};
  const req=new Request('http://127.0.0.1:3019/api/intake/enquiries',{method:'POST',headers:{origin:'http://127.0.0.1:3019','cf-connecting-ip':ip,'content-type':'application/json'},body:JSON.stringify(payload)});
  return {payload,req};
@@ -107,20 +108,38 @@ test('Sheets-only lead delivery and existing receiver contract',async t=>{
     assert.equal(response.status,503);const result=await response.json();assert.equal(result.code,'sheets_unconfirmed');assert.equal(result.received,undefined);assert.equal(emails.length,before);noCopies();
    }mode='ok';
   });
+  await t.test('temporary Sheets failure recovers automatically with one identical signed request and one notification',async()=>{
+   const beforeRows=rows.size,beforeEmails=emails.length,beforeEnvelopes=envelopes.length;
+   mode='temporary-once';const saved=await submit();
+   assert(rows.has(saved.reference));assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails+1);
+   assert.equal(envelopes.length,beforeEnvelopes+2);assert.deepEqual(envelopes[beforeEnvelopes],envelopes[beforeEnvelopes+1]);noCopies();
+  });
+  await t.test('permanent receiver responses fail immediately instead of retrying',async()=>{
+   for(mode of ['html','mismatch','bad-duplicate']){
+    const before=requests.length;await assert.rejects(()=>submit(),e=>e.status===503);assert.equal(requests.length,before+1);
+   }mode='ok';
+  });
   await t.test('concurrent/repeated requests and changed client IDs preserve one row and one notification',async()=>{
    const {req,payload}=await input(),beforeRows=rows.size,beforeEmails=emails.length;
    const [a,b]=await Promise.all([acceptSubmission(req,payload),acceptSubmission(req,{...payload,id:crypto.randomUUID()})]);
-   const c=await acceptSubmission(req,{...payload,message:'Changed retry content must not send another notification.'});
-   assert.equal(a.reference,b.reference);assert.equal(a.reference,c.reference);assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails+1);noCopies();
+   await assert.rejects(()=>acceptSubmission(req,{...payload,message:'Changed retry content must not send another notification.'}),e=>e.status===409);
+   const c=await acceptSubmission(req,payload);assert.equal(a.reference,b.reference);assert.equal(a.reference,c.reference);assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails+1);noCopies();
   });
   await t.test('failed Sheets request can retry successfully without hidden D1 persistence',async()=>{
    const {req,payload}=await input(),before=rows.size;mode='fail';await assert.rejects(()=>acceptSubmission(req,payload),e=>e.status===503);noCopies();mode='ok';
    await acceptSubmission(req,payload);assert.equal(rows.size,before+1);noCopies();
   });
-  await t.test('lost Sheets acknowledgement retries without duplicate rows or invented email recovery',async()=>{
+  await t.test('lost Sheets acknowledgement recovers one notification from the unchanged bound payload',async()=>{
    const {req,payload}=await input(),before=rows.size,beforeEmails=emails.length;mode='lost-response';
    await assert.rejects(()=>acceptSubmission(req,payload),e=>e.status===503);mode='ok';await acceptSubmission(req,payload);
-   assert.equal(rows.size,before+1);assert.equal(emails.length,beforeEmails,'Existing contract cannot prove original notification state');noCopies();
+   assert.equal(rows.size,before+1);assert.equal(emails.length,beforeEmails+1);assert.equal(JSON.parse(emails[beforeEmails].body).reply_to,base.email);noCopies();
+  });
+  await t.test('pre-upgrade sessions never email an unbound duplicate payload',async()=>{
+   const {req,payload}=await input(),beforeRows=rows.size,beforeEmails=emails.length;
+   await DB.prepare('UPDATE intake_sessions SET delivery_version=0 WHERE id=?').bind(payload.token).run();
+   mode='lost-response';await assert.rejects(()=>acceptSubmission(req,payload),e=>e.status===503);
+   mode='ok';await acceptSubmission(req,{...payload,message:'An unbound legacy retry must not invent the saved payload.'});
+   assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails);noCopies();
   });
   await t.test('transient Resend retry keeps the exact body and idempotency key; exhausted failure preserves lead',async()=>{
    for(const next of ['retry','temporary','network','rejected']){
@@ -128,6 +147,15 @@ test('Sheets-only lead delivery and existing receiver contract',async t=>{
     assert.equal(rows.size,beforeRows+1);assert.equal(sent.length,next==='rejected'?1:2);
     if(sent.length===2){assert.equal(sent[0].body,sent[1].body);assert.equal(sent[0].key,sent[1].key);}noCopies();
    }emailMode='ok';
+  });
+  await t.test('a saved lead with failed email delivery can retry the exact notification without another row',async()=>{
+   const {req,payload}=await input(),beforeRows=rows.size,beforeEmails=emails.length;
+   emailMode='temporary';await acceptSubmission(req,payload);emailMode='ok';
+   await acceptSubmission(req,payload);
+   assert.equal(rows.size,beforeRows+1);assert.equal(emails.length,beforeEmails+3);
+   const sent=emails.slice(beforeEmails);assert(sent.every(e=>e.key===sent[0].key&&e.body===sent[0].body));
+   const session=database.prepare('SELECT * FROM intake_sessions WHERE id=?').get(payload.token);
+   assert(session.email_sent_at);assert.equal(session.payload_hash.length,64);assert(!JSON.stringify(session).includes(base.email));assert(!JSON.stringify(session).includes(base.name));noCopies();
   });
   await t.test('disabled mode, missing credentials and recipient restrictions never redirect mail or persist payloads',async()=>{
    const before=emails.length;
@@ -220,8 +248,8 @@ test('Sheets-only lead delivery and existing receiver contract',async t=>{
     assert.equal(response.status,503);const result=await response.json();assert.equal(result.code,'application_unconfirmed');assert.equal(result.received,undefined);assert.equal(emails.length,beforeEmails);
     const again=await submitApplication(job);assert.equal(again.status,200);assert.equal((await again.json()).received,true);
     assert.equal(rows.size,beforeRows+1);assert.equal(receiver.state.files.size,beforeFiles+1);
-    // A timed-out flush may already have saved the row; do not invent email state.
-    assert.equal(emails.length,beforeEmails+(failure==='flushFailure'?0:1));noCopies();
+    // The bound original payload permits one notification after the receipt is recovered.
+    assert.equal(emails.length,beforeEmails+1);noCopies();
    }
   });
   await t.test('missing, mismatched or non-private résumé proof and lost acknowledgement cannot produce false success',async()=>{
@@ -230,7 +258,7 @@ test('Sheets-only lead delivery and existing receiver contract',async t=>{
     mode=failure;const response=await submitApplication(job);mode='ok';
     assert.equal(response.status,503);assert.equal((await response.json()).code,'application_unconfirmed');
     assert.equal(emails.length,beforeEmails);const again=await submitApplication(job);assert.equal(again.status,200);
-    assert.equal(rows.size,beforeRows+1);assert.equal(receiver.state.files.size,beforeFiles+1);assert.equal(emails.length,beforeEmails);noCopies();
+    assert.equal(rows.size,beforeRows+1);assert.equal(receiver.state.files.size,beforeFiles+1);assert.equal(emails.length,beforeEmails+1);noCopies();
    }
   });
   await t.test('validation, origin, expiry and rate limits remain enforced before delivery',async()=>{

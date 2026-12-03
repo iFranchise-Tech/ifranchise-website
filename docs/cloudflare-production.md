@@ -14,6 +14,22 @@ The production Worker `ifranchise-website` serves `https://www.ifranchise.in`. C
 
 The initial migration and domain-handoff notes below are historical; the current production domain and automatic deployment settings above take precedence.
 
+## Form delivery repair — 3 December 2026
+
+The apex redirect preserves normal page redirects to WWW but excludes POSTs to the three existing intake endpoints. Both hostnames remain bound to `ifranchise-website`; DNS, email records and the working WWW configuration are unchanged. This allows forms already opened on the apex hostname to submit without a 301 discarding their POST body.
+
+The existing `Redirect Root Domain to WWW` rule uses:
+
+```text
+(http.host eq "ifranchise.in") and not (http.request.method eq "POST" and http.request.uri.path in {"/api/intake/session" "/api/intake/enquiries" "/api/intake/applications"})
+```
+
+Its target remains `concat("https://www.ifranchise.in", http.request.uri.path)`, status 301, preserving the query string. Do not add a second redirect rule.
+
+Before releasing the matching intake recovery code, back up production D1 and apply only migration `0005_intake_delivery_recovery.sql`. It adds nullable/defaulted metadata columns to existing expiring form sessions; it stores no lead/email payloads and remains compatible with the previous Worker. Confirm migrations 0000–0004 are already applied before running the migration command. Then push the checked code to `main` for the configured automatic deployment. A code rollback can leave these additive columns in place.
+
+Production notifications are enabled through Resend. Verify actual saved receipts and provider delivery events with clearly labeled test entries; provider acceptance alone is not proof of inbox delivery. The current delivery behavior and recovery limits are documented in the README's Google Sheets and email sections. The older initialization/email activation notes below are historical.
+
 ## Production target
 
 - Worker: `ifranchise-website`

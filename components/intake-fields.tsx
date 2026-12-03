@@ -16,6 +16,14 @@ export function useIntake(){
  }
  return {ready,payload};
 }
+export function SubmissionProgress({busy}:{busy:boolean}){
+ return busy?<SendingProgress/>:null;
+}
+function SendingProgress(){
+ const [slow,setSlow]=useState(false);
+ useEffect(()=>{const timer=setTimeout(()=>setSlow(true),6000);return()=>clearTimeout(timer)},[]);
+ return slow?<p className="form-message" role="status">Still sending. Please keep this page open while we confirm your details are saved.</p>:null;
+}
 export function IntakeConsent({job=false}:{job?:boolean}){return <>
  <input type="hidden" name="noticeVersion" value={NOTICE_VERSION}/>
  {job&&<label className="checkbox-label"><input type="checkbox" name="adult" required/><span>I am 18 or older.</span></label>}

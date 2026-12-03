@@ -7,7 +7,7 @@ import {PhoneField,EmailField,NameField,validatePhoneFields} from './contact-fie
 import {useEffect,useRef,useState} from 'react';
 import {budgetOptions,timeframeOptions} from '../lib/journey-client.mjs';
 import {ArrowRight,ArrowLeft,Check} from 'lucide-react';
-import {LocationFields,IntakeConsent,useIntake,readReceipt} from './intake-fields';
+import {LocationFields,IntakeConsent,SubmissionProgress,useIntake,readReceipt} from './intake-fields';
 export function EnquiryForm({brandSlug,items=[],journeyType,compact=false}:{compact?:boolean;brandSlug?:string;items?:any[];journeyType?:'brand'|'investor'|'general'}){
  const router=useRouter();
  const listing=items.find(b=>b.slug===brandSlug),embedded=Boolean(listing),id='enquiry-'+(listing?.slug||'contact');
@@ -23,7 +23,7 @@ export function EnquiryForm({brandSlug,items=[],journeyType,compact=false}:{comp
  {!embedded&&!journeyType&&<div className="p-form-switch intake-switch" aria-label="Enquiry type">{([['investor','Explore a Franchise'],['brand','Expand a Business']] as const).map(([value,label])=><button key={value} type="button" aria-pressed={journey===value} disabled={busy} onClick={()=>{if(journey===value)return;previousStep.current=0;setJourney(value);setStep(0);setMessage('')}}>{label}</button>)}</div>}
  {!embedded&&<div className="p-form-heading"><h2>{journey==='investor'?'Your franchise enquiry':journey==='brand'?'Your brand enquiry':'Your general enquiry'}</h2><span>{step+1} / 2</span></div>}
  <div className="p-form-progress" aria-label="Enquiry steps"><button type="button" disabled={busy} onClick={()=>setStep(0)} aria-current={step===0?'step':undefined}><span>{step>0?<Check size={14}/>:1}</span>Your details</button><i/><button type="button" disabled={busy} onClick={next} aria-current={step===1?'step':undefined}><span>2</span>{journey==='brand'?'Your business':journey==='general'?'Your message':'Your preferences'}</button></div>
- <form ref={form} onSubmit={send} noValidate aria-label="Enquiry form">
+ <form ref={form} onSubmit={send} noValidate aria-label="Enquiry form" aria-busy={busy}>
  <fieldset className="p-form-step" data-step="0" hidden={step!==0}><legend className="sr-only" tabIndex={-1}>Your details</legend><NameField id={id}/><PhoneField id={id}/><EmailField id={id}/></fieldset>
  <fieldset key={journey} className="p-form-step" data-step="1" hidden={step!==1}><legend className="sr-only" tabIndex={-1}>Enquiry details</legend>
  {!embedded&&journey==='investor'&&<div className="field"><label htmlFor={id+'-brand'}>Brand of interest</label><select id={id+'-brand'} value={brand} onChange={e=>setBrand(e.target.value)}><option value="">Help me explore</option>{items.map(b=><option key={b.slug} value={b.slug}>{b.name}</option>)}</select></div>}
@@ -32,6 +32,6 @@ export function EnquiryForm({brandSlug,items=[],journeyType,compact=false}:{comp
  {journey!=='general'&&<div className="field-row">{journey==='investor'&&<div className="field"><label htmlFor={id+'-budget'}>Investment range</label><select id={id+'-budget'} name="budget">{budgetOptions.map(v=><option key={v}>{v}</option>)}</select></div>}<div className="field"><label htmlFor={id+'-timeframe'}>{journey==='brand'?'Expansion timeframe':'When would you start?'}</label><select id={id+'-timeframe'} name="timeframe" defaultValue="Just exploring">{timeframeOptions.map(v=><option key={v}>{v}</option>)}</select></div></div>}
  <div className="field enquiry-message"><label htmlFor={id+'-message'}>{journey==='general'?'Message *':'Message (optional)'}</label><textarea id={id+'-message'} name="message" rows={3} required={journey==='general'} minLength={journey==='general'?10:undefined} maxLength={3000} placeholder={journey==='general'?'Tell us how we can help. At least 10 characters.':'Tell us more about your plans or what you’d like to know.'}/></div>
  <IntakeConsent/>
- </fieldset><div className="p-form-actions">{step===1&&<button className="p-form-back" type="button" disabled={busy} onClick={()=>setStep(0)}><ArrowLeft size={18}/>Back</button>}<button className="p-button" type="submit" disabled={!intake.ready||busy}>{step===0?'Continue':busy?'Sending…':'Send enquiry'}<ArrowRight size={18}/></button></div>{message&&<p className="form-message error" role="alert">{message}</p>}
+ </fieldset><div className="p-form-actions">{step===1&&<button className="p-form-back" type="button" disabled={busy} onClick={()=>setStep(0)}><ArrowLeft size={18}/>Back</button>}<button className="p-button" type="submit" disabled={!intake.ready||busy}>{step===0?'Continue':busy?'Sending…':'Send enquiry'}<ArrowRight size={18}/></button></div><SubmissionProgress busy={busy}/>{message&&<p className="form-message error" role="alert">{message}</p>}
  </form></div>;
 }

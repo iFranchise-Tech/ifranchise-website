@@ -38,7 +38,7 @@ function rowsFrom(output) {
 const persist = await mkdtemp(join(tmpdir(), 'ifranchise-empty-db-'));
 try {
   const applied = await wrangler(['d1', 'migrations', 'apply', 'DB', '--local'], persist);
-  if (!applied.includes('0000_') || !applied.includes('0002_') || !applied.includes('0003_') || !applied.includes('0004_')) throw new Error(applied);
+  if (!applied.includes('0000_') || !applied.includes('0002_') || !applied.includes('0003_') || !applied.includes('0004_') || !applied.includes('0005_')) throw new Error(applied);
   await wrangler(['d1', 'execute', 'DB', '--local', '--file=database/content.sql'], persist);
   let duplicateRejected = false;
   try {
@@ -59,7 +59,7 @@ try {
   ];
   const actualAdmins = members.map((row) => [row.email, row.role]);
   if (JSON.stringify(actualAdmins) !== JSON.stringify(expectedAdmins)) throw new Error(JSON.stringify(actualAdmins));
-  console.log('Empty database: 5 migrations, dual Super Admins, 5 editorial rows, second import rejected, no submissions.');
+  console.log('Empty database: 6 migrations, dual Super Admins, 5 editorial rows, second import rejected, no submissions.');
 } finally {
   await rm(persist, {recursive: true, force: true});
 }

@@ -5,7 +5,7 @@ import {showConfirmation,captureConfirmationOrigin} from '../lib/intake/confirma
 import {useRef,useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {PhoneField,EmailField,NameField,validatePhoneFields} from './contact-fields';
-import {LocationFields,IntakeConsent,useIntake,readReceipt} from './intake-fields';
+import {LocationFields,IntakeConsent,SubmissionProgress,useIntake,readReceipt} from './intake-fields';
 import {QUALIFICATIONS,EDUCATION_STATUSES,EMPLOYMENT_STATUSES,NOTICE_PERIODS} from '../lib/intake/constants.mjs';
 
 export function JobApplicationForm({job}:{job:{id:string;slug?:string;title:string}}){
@@ -16,7 +16,7 @@ export function JobApplicationForm({job}:{job:{id:string;slug?:string;title:stri
  const id='job-application';
  async function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(sending.current)return;validatePhoneFields(e.currentTarget);if(!e.currentTarget.reportValidity())return;sending.current=true;setBusy(true);setError('');const returnTo=captureConfirmationOrigin(window,'job');let redirecting=false;try{const form=e.currentTarget,p=await intake.payload(form,'job');await readReceipt(await fetch('/api/intake/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,jobSlug:job.slug||job.id}),signal:AbortSignal.timeout(30000)}));redirecting=true;showConfirmation(window,(path:string)=>router.push(path),returnTo);}catch(e:any){setError(submissionError(e))}finally{if(!redirecting){sending.current=false;setBusy(false)}}}
 
- return <form className="candidate-form" aria-label="Job application" noValidate onSubmit={send}>
+ return <form className="candidate-form" aria-label="Job application" aria-busy={busy} noValidate onSubmit={send}>
   <div className="field-row"><NameField id={id}/><EmailField id={id}/></div>
   <div className="field-row"><PhoneField id={id}/><div className="field"><label htmlFor={id+'-profile'}>LinkedIn or portfolio</label><input id={id+'-profile'} name="profile" type="url" placeholder="https://" maxLength={500}/></div></div>
   <LocationFields id={id}/>
@@ -43,5 +43,6 @@ export function JobApplicationForm({job}:{job:{id:string;slug?:string;title:stri
   <div className="field"><label htmlFor={id+'-note'}>Cover note</label><textarea id={id+'-note'} name="coverNote" rows={4} maxLength={3000}/></div>
   <div className="field"><label htmlFor={id+'-resume'}>Resume Link (Google Drive) *</label><input id={id+'-resume'} name="resumeLink" type="url" inputMode="url" required maxLength={500} placeholder="https://drive.google.com/file/d/…"/></div>
   <IntakeConsent job/>{error&&<p className="form-message error" role="alert">{error}</p>}<button type="submit" className="p-button" disabled={!intake.ready||busy}>{busy?'Sending application…':'Submit application'}<ArrowUpRight size={18}/></button>
+  <SubmissionProgress busy={busy}/>
  </form>;
 }
