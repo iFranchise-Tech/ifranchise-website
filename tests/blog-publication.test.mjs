@@ -6,7 +6,7 @@ import {isBlogPublished} from '../lib/blog-publication.mjs';
 const blogs=JSON.parse(readFileSync(new URL('../content/cms-blogs.json',import.meta.url),'utf8'));
 const visibleAt=instant=>blogs.filter(blog=>isBlogPublished(blog,Date.parse(instant))).map(blog=>blog.slug);
 
-test('the November publication schedule uses the supplied authors and dates',()=>{
+test('the publication schedule uses the supplied authors and dates',()=>{
  assert.deepEqual(blogs.map(({slug,author,date})=>[slug,author,date]),[
   ['top-9-clothing-franchise-opportunities-in-india','Prajjwal Negi','2026-11-11'],
   ['how-to-start-a-clothing-franchise-in-india','Sneha Mahajan','2026-11-11'],
@@ -15,6 +15,7 @@ test('the November publication schedule uses the supplied authors and dates',()=
   ['how-to-franchise-your-clothing-brand-in-india','Sneha Mahajan','2026-11-23'],
   ['franchise-agreement-in-india','Sneha Mahajan','2026-11-25'],
   ['franchise-investment-in-india','Sneha Mahajan','2026-11-27'],
+  ['how-to-find-the-right-franchise-partner-for-your-brand-in-india','Sneha Mahajan','2026-12-05'],
  ]);
  assert.equal(visibleAt('2026-11-16T18:29:59.999Z').length,2);
  assert.equal(visibleAt('2026-11-16T18:30:00.000Z').length,3);
@@ -26,6 +27,7 @@ test('scheduled blogs become available exactly at midnight IST, without changing
   ['2026-11-23','how-to-franchise-your-clothing-brand-in-india',5],
   ['2026-11-25','franchise-agreement-in-india',6],
   ['2026-11-27','franchise-investment-in-india',7],
+  ['2026-12-05','how-to-find-the-right-franchise-partner-for-your-brand-in-india',8],
  ]){
   const release=Date.parse(`${date}T00:00:00+05:30`);
   const blog=blogs.find(item=>item.slug===slug);

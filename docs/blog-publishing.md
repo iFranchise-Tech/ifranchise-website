@@ -6,7 +6,7 @@ An approved blog becomes publicly available at 00:00 Asia/Kolkata (UTC+05:30) on
 
 Once the implementation and content are deployed, no cron job, GitHub push or rebuild is required on the publication day. A fresh page load uses the current schedule. Since 17 November 2026, pushes to `main` trigger the production Cloudflare build and deployment described in [cloudflare-production.md](cloudflare-production.md). Future publication dates are still checked at request time; they do not require scheduled builds.
 
-The November 2026 schedule is:
+The publication schedule is:
 
 | Blog | Author | Date (India time) |
 | --- | --- | --- |
@@ -17,5 +17,6 @@ The November 2026 schedule is:
 | How to Franchise Your Clothing Brand in India | Sneha Mahajan | 23 November 2026 |
 | Franchise Agreement in India: What It Is and What It Should Include | Sneha Mahajan | 25 November 2026 |
 | Franchise Investment in India: Benefits, Risks and Who It Is For | Sneha Mahajan | 27 November 2026 |
+| How to Find the Right Franchise Partner for Your Brand in India | Sneha Mahajan | 5 December 2026 |
 
 Run `node --test tests/blog-publication.test.mjs` to check the dates and release boundaries without changing the system clock or publishing content.
