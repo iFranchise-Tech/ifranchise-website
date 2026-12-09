@@ -2989,7 +2989,7 @@
         ],
         "subsections": [
           {
-            "heading": "Nine2Five",
+            "heading": "a. Nine2Five",
             "body": [
               "Nine2Five offers franchise opportunities in women's wear and kids' wear. Its franchise model follows the FOFO format, which means the franchisee owns and operates the outlet.",
               "According to the brand's franchise information, the investment starts at ₹5.6 lakh. This amount includes inventory, franchise support, software and training. Store interiors, rent and maintenance are additional expenses.",
@@ -2998,10 +2998,15 @@
             "bullets": [
               "Investment: Starts at ₹5.6 lakh for the franchise model.",
               "Product categories: Women's wear and kids' wear."
-            ]
+            ],
+            "figure": {
+              "src": "/images/blogs/low-cost-nine2five-store.webp",
+              "alt": "Nine2Five storefront with its branded sign, clothing displays and mannequins.",
+              "caption": "Nine2Five storefront"
+            }
           },
           {
-            "heading": "House of the Handblock",
+            "heading": "b. House of the Handblock",
             "body": [
               "House of the Handblock is a clothing brand focused on handblock-printed apparel and sustainable cotton fashion. Its product range includes clothing for women, men and children.",
               "The brand states that its franchise investment starts at ₹10 lakh, including interiors and exteriors. It also mentions a minimum space requirement of 500 sq. ft. and offers support with store setup, training, marketing and daily operations.",
@@ -3011,10 +3016,15 @@
               "Investment: Starts at ₹10 lakh, as stated by the brand.",
               "Space requirement: Minimum 500 sq. ft.",
               "Product categories: Women's wear, men's wear and kids' clothing."
-            ]
+            ],
+            "figure": {
+              "src": "/images/blogs/low-cost-house-of-the-handblock-store.webp",
+              "alt": "House of the Handblock store interior with printed apparel, fabric displays and a branded counter.",
+              "caption": "House of the Handblock store interior"
+            }
           },
           {
-            "heading": "Ajmera Trends",
+            "heading": "c. Ajmera Trends",
             "body": [
               "Ajmera Trends offers franchise opportunities in the apparel and textile retail segment. Its product range includes sarees, suits, kurtis, lehengas and clothing for men and children.",
               "The brand provides franchise support through training, marketing and operational assistance. However, it does not publish a fixed minimum investment and asks interested investors to enquire for details.",
@@ -3024,7 +3034,12 @@
               "Investment: Starts at ₹12 lakh+, as listed by a third-party franchise directory; confirm directly with the brand.",
               "Space requirement: 300+ sq. ft.",
               "Product categories: Sarees, suits, kurtis, lehengas, men's wear and kids' wear."
-            ]
+            ],
+            "figure": {
+              "src": "/images/blogs/low-cost-ajmera-trends-store.webp",
+              "alt": "Ajmera Trends showroom with traditional Indian clothing, mannequins and apparel displays.",
+              "caption": "Ajmera Trends showroom"
+            }
           }
         ]
       },

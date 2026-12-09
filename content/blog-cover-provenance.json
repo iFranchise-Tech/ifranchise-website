@@ -111,6 +111,33 @@
       "asset": "public/images/blogs/low-cost-clothing-franchise-opportunities-in-india.webp",
       "source": "Screenshot 2026-12-09 at 5.10.15 PM.png",
       "processing": "Original design preserved exactly with lossless WebP encoding. Responsive display variants resized without cropping; no generative editing, text changes, or composition changes."
+    },
+    {
+      "slug": "low-cost-clothing-franchise-opportunities-in-india",
+      "brand": "Nine2Five",
+      "created": "2026-12-09",
+      "provider": "User-supplied photograph",
+      "asset": "public/images/blogs/low-cost-nine2five-store.webp",
+      "source": "Screenshot 2026-12-09 at 5.27.40 PM.png",
+      "processing": "Original photograph preserved pixel-for-pixel with lossless WebP encoding. Responsive variants resized without cropping, filters or generative editing."
+    },
+    {
+      "slug": "low-cost-clothing-franchise-opportunities-in-india",
+      "brand": "House of the Handblock",
+      "created": "2026-12-09",
+      "provider": "User-supplied photograph",
+      "asset": "public/images/blogs/low-cost-house-of-the-handblock-store.webp",
+      "source": "Screenshot 2026-12-09 at 5.28.05 PM.png",
+      "processing": "Original photograph preserved pixel-for-pixel with lossless WebP encoding. Responsive variants resized without cropping, filters or generative editing."
+    },
+    {
+      "slug": "low-cost-clothing-franchise-opportunities-in-india",
+      "brand": "Ajmera Trends",
+      "created": "2026-12-09",
+      "provider": "User-supplied photograph",
+      "asset": "public/images/blogs/low-cost-ajmera-trends-store.webp",
+      "source": "Screenshot 2026-12-09 at 5.28.20 PM.png",
+      "processing": "Original photograph preserved pixel-for-pixel with lossless WebP encoding. Responsive variants resized without cropping, filters or generative editing."
     }
   ]
 }
