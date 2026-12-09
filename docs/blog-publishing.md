@@ -18,5 +18,6 @@ The publication schedule is:
 | Franchise Agreement in India: What It Is and What It Should Include | Sneha Mahajan | 25 November 2026 |
 | Franchise Investment in India: Benefits, Risks and Who It Is For | Sneha Mahajan | 27 November 2026 |
 | How to Find the Right Franchise Partner for Your Brand in India | Sneha Mahajan | 5 December 2026 |
+| Low-Cost Clothing Franchise Opportunities in India | Sneha Mahajan | 9 December 2026 |
 
 Run `node --test tests/blog-publication.test.mjs` to check the dates and release boundaries without changing the system clock or publishing content.
