@@ -17,6 +17,7 @@ test('the publication schedule uses the supplied authors and dates',()=>{
   ['franchise-investment-in-india','Sneha Mahajan','2026-11-27'],
   ['how-to-find-the-right-franchise-partner-for-your-brand-in-india','Sneha Mahajan','2026-12-05'],
   ['low-cost-clothing-franchise-opportunities-in-india','Sneha Mahajan','2026-12-09'],
+  ['how-to-conduct-market-research-for-franchise-expansion','Sneha Mahajan','2026-12-12'],
  ]);
  assert.equal(visibleAt('2026-11-16T18:29:59.999Z').length,2);
  assert.equal(visibleAt('2026-11-16T18:30:00.000Z').length,3);
@@ -30,6 +31,7 @@ test('scheduled blogs become available exactly at midnight IST, without changing
   ['2026-11-27','franchise-investment-in-india',7],
   ['2026-12-05','how-to-find-the-right-franchise-partner-for-your-brand-in-india',8],
   ['2026-12-09','low-cost-clothing-franchise-opportunities-in-india',9],
+  ['2026-12-12','how-to-conduct-market-research-for-franchise-expansion',10],
  ]){
   const release=Date.parse(`${date}T00:00:00+05:30`);
   const blog=blogs.find(item=>item.slug===slug);

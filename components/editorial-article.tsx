@@ -12,10 +12,10 @@ import {type EditorialArticle} from '../lib/editorial';
 import {editorialAuthorPhotos} from '../lib/editorial-authors';
 export function EditorialArticlePage({article:a,allArticles=[]}:{article:any;allArticles?:any[]}){
  const isBlog=(a as any).resourceType==='blog';
- const contentSections=['franchise-investment-in-india','how-to-find-the-right-franchise-partner-for-your-brand-in-india','low-cost-clothing-franchise-opportunities-in-india'].includes(a.slug)?a.sections.map((section:any,index:number)=>({
+ const contentSections=['franchise-investment-in-india','how-to-find-the-right-franchise-partner-for-your-brand-in-india','low-cost-clothing-franchise-opportunities-in-india','how-to-conduct-market-research-for-franchise-expansion'].includes(a.slug)?a.sections.map((section:any,index:number)=>({
   ...section,
   heading:`${String(index+1).padStart(2,'0')}. ${section.heading}`,
-  subsections:/^FAQs\b/i.test(section.heading)?section.subsections?.map((question:any,questionIndex:number)=>({
+  subsections:/^(?:FAQs\b|Frequently Asked Questions$)/i.test(section.heading)?section.subsections?.map((question:any,questionIndex:number)=>({
    ...question,
    heading:`${String.fromCharCode(97+questionIndex)}. ${question.heading}`,
   })):section.subsections,
